@@ -13,7 +13,7 @@ jobs:
 
     container:
       image: cypress/included:12.8.1
-      options: --user 0
+      options: --user 1001
 
     steps:
       - name: Checkout repository
