@@ -1,0 +1,29 @@
+name: Cypress Tests in Docker
+
+on:
+  push:
+    branches:
+      - feature/cypress-github-actions-docker
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cypress-tests:
+    runs-on: ubuntu-latest
+
+    container:
+      image: cypress/included:12.8.1
+      options: --user 0
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Cypress version
+        run: cypress --version
+
+      - name: Check Firefox version
+        run: firefox --version
+
+      - name: Run Cypress tests in Docker
+        run: cypress run --browser firefox --headless --config-file cypress.docker.config.js
