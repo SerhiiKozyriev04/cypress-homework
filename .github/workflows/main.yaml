@@ -11,19 +11,21 @@ jobs:
   cypress-tests:
     runs-on: ubuntu-latest
 
-    container:
-      image: cypress/included:12.8.1
-      options: --user 1001
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Build Docker image
+        run: docker build -t cypress-firefox:12.8.1 .
+
+      - name: Check Docker image
+        run: docker images cypress-firefox
+
       - name: Check Cypress version
-        run: cypress --version
+        run: docker run --rm --entrypoint cypress cypress-firefox:12.8.1 --version
 
       - name: Check Firefox version
-        run: firefox --version
+        run: docker run --rm --entrypoint firefox cypress-firefox:12.8.1 --version
 
       - name: Run Cypress tests in Docker
-        run: cypress run --browser firefox --headless --config-file cypress.docker.config.js
+        run: docker run --rm cypress-firefox:12.8.1
