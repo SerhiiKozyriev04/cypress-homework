@@ -1,0 +1,31 @@
+name: Cypress Tests in Docker
+
+on:
+  push:
+    branches:
+      - feature/cypress-github-actions-docker
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cypress-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cypress-firefox:12.8.1 .
+
+      - name: Check Docker image
+        run: docker images cypress-firefox
+
+      - name: Check Cypress version
+        run: docker run --rm --entrypoint cypress cypress-firefox:12.8.1 --version
+
+      - name: Check Firefox version
+        run: docker run --rm --entrypoint firefox cypress-firefox:12.8.1 --version
+
+      - name: Run Cypress tests in Docker
+        run: docker run --rm cypress-firefox:12.8.1
